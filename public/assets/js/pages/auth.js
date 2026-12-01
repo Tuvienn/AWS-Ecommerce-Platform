@@ -1,6 +1,6 @@
 /**
  * TechShop - Authentication Page JavaScript (Login & Register)
- * Quản lý đăng nhập, đăng ký, toggle mật khẩu, điền demo accounts
+ * Quản lý đăng nhập, đăng ký và toggle mật khẩu
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -71,19 +71,6 @@ document.addEventListener('DOMContentLoaded', function () {
                     icon.classList.remove('fa-eye-slash', 'bi-eye-slash');
                     icon.classList.add('fa-eye', 'bi-eye');
                 }
-            }
-        });
-    });
-
-    // Điền tài khoản demo
-    document.querySelectorAll('.btn-fill-demo').forEach(btn => {
-        btn.addEventListener('click', function () {
-            const emailInput = document.getElementById('login-email');
-            const pwdInput = document.getElementById('login-password');
-            if (emailInput && pwdInput) {
-                emailInput.value = this.getAttribute('data-email');
-                pwdInput.value = this.getAttribute('data-pwd');
-                showToast('Đã điền tài khoản mẫu. Nhấn Đăng nhập để tiếp tục.', 'info');
             }
         });
     });

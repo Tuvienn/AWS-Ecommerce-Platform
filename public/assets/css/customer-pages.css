@@ -515,34 +515,6 @@ textarea.ts-form-control {
     color: #ffffff;
 }
 
-/* Hộp tài khoản demo */
-.demo-accounts-box {
-    background: #f8fafc;
-    border: 1px dashed #cbd5e1;
-    border-radius: 14px;
-    padding: 16px;
-    margin-top: 24px;
-}
-
-.demo-account-pill {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 10px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.demo-account-pill:hover {
-    border-color: #2563eb;
-    background: #eff6ff;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
 /* ===== 8. TRANG TÀI KHOẢN (ACCOUNT) ===== */
 .account-sidebar {
     background: #ffffff;
