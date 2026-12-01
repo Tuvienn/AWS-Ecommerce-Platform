@@ -6,10 +6,6 @@
 
 <br/>
 
-<img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="420" alt="Animated coding banner" />
-
-<br/>
-
 <img src="https://skillicons.dev/icons?i=php,laravel,mysql,aws,docker,git" alt="Technology Icons" />
 
 <br/>
@@ -20,12 +16,6 @@
 ![HTTPS](https://img.shields.io/badge/HTTPS-Let's%20Encrypt-16A34A?style=flat-square)
 
 </div>
-
----
-
-TechShop là hệ thống thương mại điện tử thiết bị công nghệ được xây dựng cho môn Cloud Computing. Dự án sử dụng Laravel theo mô hình Modular Monolith và được triển khai trên AWS để minh họa một hệ thống web có database quan hệ, object storage, phân quyền, network security và monitoring.
-
-> Đây là source chính thức của project. Không commit `.env`, credentials, dữ liệu khách hàng hoặc AWS secrets vào repository.
 
 ## 1. Mục tiêu dự án
 
@@ -217,4 +207,4 @@ Trong phạm vi bài demo chưa triển khai Application Load Balancer, CloudFro
 - Không commit `.env`, vendor, log, cache, dữ liệu runtime hoặc credentials.
 - Mọi thay đổi database/AWS cần review, backup, validation và phương án rollback.
 
-Tài liệu kiến trúc và quy tắc dự án nằm trong `docs/` và [working_rule.md](working_rule.md). Các tài liệu nộp bài/evidence có thể quản lý riêng ngoài source code để repository gọn và tránh chứa thông tin nhạy cảm.
+Tài liệu kiến trúc và quy tắc dự án nằm trong `docs/`. Các tài liệu nộp bài/evidence có thể quản lý riêng ngoài source code để repository gọn và tránh chứa thông tin nhạy cảm.
