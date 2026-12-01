@@ -287,7 +287,9 @@ document.addEventListener('DOMContentLoaded', async function () {
             const card = document.createElement('div');
             card.className = 'ts-card mb-3';
 
-            const statusConfig = badgeMap[order.status] || { label: order.status, class: 'bg-secondary' };
+            // Danh sách đơn hàng trả về order_status; status được dùng ở một số response khác.
+            const orderStatus = order.status || order.order_status || 'Pending';
+            const statusConfig = badgeMap[orderStatus] || { label: 'Không xác định', class: 'bg-secondary' };
             const paymentStatusMap = {
                 'Paid': '<span class="badge bg-success ms-1">Đã thanh toán</span>',
                 'Pending': order.payment_method === 'VietQR'
