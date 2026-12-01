@@ -1,77 +1,93 @@
-# TechShop AWS E Commerce Platform
+# TechShop AWS E-commerce Platform
 
-TechShop là hệ thống thương mại điện tử thiết bị công nghệ được xây dựng cho môn Cloud Computing. Ứng dụng dùng Laravel, triển khai trên AWS và tập trung thể hiện luồng website, database, object storage, network security và monitoring.
+TechShop là hệ thống thương mại điện tử thiết bị công nghệ được xây dựng cho môn Cloud Computing. Dự án sử dụng Laravel theo mô hình Modular Monolith và được triển khai trên AWS để minh họa một hệ thống web có database quan hệ, object storage, phân quyền, network security và monitoring.
 
-> Đây là source chính thức của project. Không đưa credentials, file `.env`, dữ liệu khách hàng hoặc AWS identifiers nhạy cảm vào repository.
+> Đây là source chính thức của project. Không commit `.env`, credentials, dữ liệu khách hàng hoặc AWS secrets vào repository.
 
-## Mục tiêu
+## 1. Mục tiêu dự án
 
-- Cung cấp storefront cho khách hàng: catalog, tìm kiếm, lọc, giỏ hàng, checkout, đơn hàng và tài khoản.
-- Cung cấp khu vực Admin để quản lý catalog, tồn kho, đơn hàng, thanh toán, voucher và người dùng.
-- Triển khai Laravel trên AWS bằng EC2, RDS MySQL, S3, VPC, IAM và CloudWatch.
-- Vận hành demo bằng DuckDNS và HTTPS với Apache cùng Let's Encrypt.
+- Xây dựng storefront cho khách hàng: catalog, tìm kiếm, lọc, giỏ hàng, checkout, đơn hàng và tài khoản.
+- Xây dựng khu vực Admin để quản lý sản phẩm, tồn kho, đơn hàng, thanh toán, voucher và người dùng.
+- Triển khai ứng dụng Laravel trên Amazon EC2, kết nối Amazon RDS MySQL và Amazon S3.
+- Áp dụng IAM Role, Security Group, HTTPS và CloudWatch trong môi trường AWS.
 
-## Kiến trúc
+## 2. Kiến trúc hệ thống
 
 ```text
 Customer / Admin
        |
        | HTTPS
        v
-DuckDNS + Apache on Amazon EC2
+DuckDNS + Apache trên Amazon EC2
        |
        | Laravel 13 · Sanctum · REST APIs
        +--------------------+---------------------+
        |                    |                     |
        v                    v                     v
 Amazon RDS MySQL       Amazon S3              CloudWatch
-private database       catalog images          logs and EC2 metrics
+private database       catalog images          logs and metrics
 ```
 
-Application là một **Modular Monolith** theo hướng `Controller -> Service -> Repository`. Blade cung cấp layout/page shell; Vanilla JavaScript gọi REST APIs để nạp dữ liệu và xử lý tương tác.
+Ứng dụng được tổ chức theo hướng:
 
-## Chức năng chính
+```text
+Route -> Controller -> Service -> Repository -> Database / S3
+                         |
+                         +-> Validation, authorization, business rules
+```
+
+Blade cung cấp page shell và giao diện; Vanilla JavaScript gọi REST API để nạp dữ liệu và xử lý tương tác.
+
+## 3. Chức năng
 
 ### Customer
 
-- Đăng ký, đăng nhập, đăng xuất và quản lý tài khoản.
-- Xem danh mục, tìm kiếm, lọc, xem chi tiết sản phẩm/biến thể.
-- Giỏ hàng cho khách hoặc người dùng đã xác thực; tự đồng bộ sau đăng nhập.
-- Checkout COD hoặc VietQR demo, xem chi tiết và lịch sử đơn hàng.
-- Yêu thích sản phẩm và nhận gợi ý sản phẩm.
+- Đăng ký, đăng nhập, đăng xuất và cập nhật hồ sơ.
+- Xem danh mục, tìm kiếm, lọc và xem chi tiết sản phẩm/biến thể.
+- Giỏ hàng cho khách và người dùng đã đăng nhập; tự đồng bộ giỏ sau đăng nhập.
+- Checkout COD hoặc VietQR demo.
+- Xem lịch sử đơn hàng, chi tiết đơn hàng và hủy đơn Pending.
+- Yêu thích sản phẩm, voucher và gợi ý sản phẩm.
 
 ### Admin
 
 - Dashboard tổng quan.
 - Quản lý danh mục, sản phẩm, biến thể, ảnh catalog và tồn kho.
-- Quản lý đơn hàng, trạng thái giao hàng và thanh toán COD/VietQR.
-- Quản lý voucher, người dùng, role và permission.
+- Quản lý trạng thái đơn hàng và thanh toán COD/VietQR.
+- Quản lý voucher và người dùng.
+- Phân quyền bằng role/permission và bảo vệ route Admin bằng middleware.
 
-## Công nghệ
+## 4. Công nghệ
 
 | Nhóm | Công nghệ |
 | --- | --- |
-| Backend | PHP 8.3, Laravel 13, Laravel Sanctum |
+| Backend | PHP 8.3+, Laravel 13, Laravel Sanctum |
 | Database | MySQL 8 / Amazon RDS MySQL |
-| Frontend | Blade, Vanilla JavaScript, CSS |
-| Object storage | Amazon S3 qua Flysystem AWS S3 adapter |
-| Runtime | Apache trên Amazon EC2, Docker cho local development |
-| Cloud | VPC, Security Groups, IAM Role, CloudWatch, AWS Billing |
-| Testing | PHPUnit 12 Feature và Unit tests |
+| Frontend | Blade, Vanilla JavaScript, CSS, Bootstrap utilities |
+| Object storage | Amazon S3, Flysystem AWS S3 adapter |
+| Runtime | Apache trên Amazon EC2; Docker cho local development |
+| Cloud | VPC, Security Groups, IAM Role, CloudWatch, DuckDNS, Let's Encrypt |
+| Testing | PHPUnit Feature/Unit tests, static checks, smoke tests |
 
-## Database
+## 5. Cấu trúc source
 
-Schema được quản lý bằng Laravel migrations. Các nhóm bảng nghiệp vụ gồm:
+```text
+app/                 Backend, models và module services
+app/Modules/         Identity, Catalog, Cart, Order, Payment, Voucher...
+bootstrap/           Laravel bootstrap/cache
+config/              Cấu hình ứng dụng
+database/            Migrations và seeders
+deploy/ec2/          Readiness check và deployment script
+docs/                Tài liệu kiến trúc, kế hoạch và quy tắc dự án
+public/              CSS, JavaScript, ảnh và entrypoint public
+resources/views/     Blade templates
+routes/              Web/API routes
+tests/               Feature và Unit tests
+```
 
-- Identity: `roles`, `permissions`, `role_permissions`, `users`.
-- Catalog: `categories`, `products`, `product_variants`, `product_images`, `variant_images`, `inventory`.
-- Cart: `carts`, `cart_items`.
-- Order and payment: `orders`, `order_items`, `payments`, `payment_attempts`, `order_status_histories`.
-- Supporting features: `favorites`, `vouchers`, `voucher_redemptions`.
+Các file ở thư mục gốc như `artisan`, `composer.json`, `Dockerfile`, `docker-compose.yml` và `phpunit.xml` là cấu hình chuẩn của Laravel/Composer/Docker, không nên di chuyển sang folder khác.
 
-Không thay đổi schema production trực tiếp. Mọi thay đổi schema phải qua migration, review và backup/rollback phù hợp.
-
-## Chạy local bằng Docker
+## 6. Chạy local bằng Docker
 
 ### Yêu cầu
 
@@ -86,62 +102,96 @@ docker compose up -d --build
 docker compose exec app php artisan migrate --seed
 ```
 
-Mở storefront tại `http://localhost:8000` và Admin tại `http://localhost:8000/admin`.
+Mở:
 
-Các giá trị trong `.env` chỉ dành cho local. Không commit `.env` hoặc sao chép credentials từ AWS vào source.
+- Storefront: `http://localhost:8000`
+- Admin: `http://localhost:8000/admin`
 
-## Testing và quality checks
+`.env` chỉ dùng cho môi trường local và không được commit. Tài khoản demo được tạo bởi seeder cho môi trường local/staging; thông tin credentials không được nhúng vào giao diện frontend.
 
-Static checks có thể chạy không thay đổi dữ liệu:
+## 7. Database và storage
+
+Schema được quản lý bằng Laravel migrations. Các nhóm bảng chính gồm:
+
+- Identity: `roles`, `permissions`, `role_permissions`, `users`.
+- Catalog: `categories`, `products`, `product_variants`, `product_images`, `variant_images`, `inventory`.
+- Cart: `carts`, `cart_items`.
+- Order/payment: `orders`, `order_items`, `payments`, `payment_attempts`, `order_status_histories`.
+- Supporting features: `favorites`, `vouchers`, `voucher_redemptions`.
+
+Ảnh catalog có thể dùng local public disk ở local hoặc S3 private disk ở staging. Ứng dụng tạo URL thông qua service thay vì hard-code URL S3 trong frontend.
+
+## 8. Kiểm thử và quality checks
+
+Các kiểm tra static đã chạy trong release:
 
 ```bash
 composer validate --no-check-publish
-php artisan route:list
+node --check public/assets/js/pages/account.js
 find app config routes database/migrations tests -name '*.php' -print0 | xargs -0 -n1 php -l
+php artisan view:cache
+php artisan route:list
+git diff --check
 ```
 
-Repository có Feature tests cho authentication, CSRF, Admin access, cart, checkout/VietQR, catalog image và recommendation.
+Staging đã được kiểm tra production readiness, Blade/config/route cache và smoke test đăng nhập Admin. Trang đăng nhập HTTPS không còn credentials demo trong HTML; `/api/auth/login` và `/api/auth/me` trả HTTP 200 khi dùng tài khoản demo đã cấu hình trên staging.
 
-> `php artisan test` có thể tạo, sửa hoặc xóa dữ liệu trong database test. Chỉ chạy sau khi xác nhận `DB_DATABASE` là database test cô lập, không phải local data quan trọng, RDS staging hoặc production.
+PHPUnit có Feature tests cho authentication, CSRF, Admin access, cart, checkout/VietQR, catalog image, order workflow và recommendation. Khi tạo database test cô lập, chạy:
 
-## AWS deployment status
+```bash
+php artisan test
+```
 
-Các cấu hình dưới đây đã được xác minh tại thời điểm thu thập evidence:
+Không chạy PHPUnit trên database local hoặc production. Trong môi trường phát triển hiện tại, PHPUnit chưa chạy đầy đủ vì MySQL test chưa được cấp quyền kết nối; đây là giới hạn môi trường kiểm thử, không phải kết quả xác nhận toàn bộ test đã pass.
+
+## 9. Triển khai EC2
+
+Script triển khai nằm tại `deploy/ec2/deploy_application.sh`. Script yêu cầu source đã có sẵn trên EC2, `.env` production hợp lệ và kiểm tra `APP_ENV=production` trước khi chạy.
+
+Kiểm tra không thay đổi dữ liệu:
+
+```bash
+bash deploy/ec2/application_readiness.sh
+bash deploy/ec2/deploy_application.sh --dry-run
+```
+
+Deploy source thông thường:
+
+```bash
+bash deploy/ec2/deploy_application.sh
+```
+
+Không dùng `--migrate`, `--seed` hoặc `--import-catalog` nếu release không yêu cầu thay đổi database/catalog. Trước deploy production cần backup, xác nhận rollback và kiểm tra đúng `.env`/database.
+
+Website demo hiện tại: [https://techshop-demo.duckdns.org](https://techshop-demo.duckdns.org)
+
+## 10. AWS deployment status
+
+Các thành phần đã được xác minh cho môi trường staging/demo:
 
 - Amazon EC2 chạy Laravel qua Apache.
-- Website phục vụ tại `https://techshop-demo.duckdns.org`; HTTP chuyển hướng sang HTTPS và certificate do Let's Encrypt phát hành.
-- Amazon RDS MySQL chạy private; automated backup retention là 1 ngày.
-- Bucket S3 `aws-ecommerce-storage` có Block Public Access và SSE-S3 default encryption.
-- S3 Versioning đang `Disabled`; chưa có Lifecycle hoặc Replication rule.
-- EC2 sử dụng IAM Role; policy S3 được giới hạn theo prefix cần thiết.
-- CloudWatch có Log Groups/Log Streams của Laravel và Apache, cùng evidence metric EC2 CPU/network.
+- HTTPS với DuckDNS và Let's Encrypt; HTTP chuyển hướng sang HTTPS.
+- Amazon RDS MySQL chạy private.
+- Amazon S3 có Block Public Access và SSE-S3 encryption mặc định.
+- EC2 sử dụng IAM Role thay vì long-lived AWS access key.
+- CloudWatch có log Laravel/Apache và metric EC2 cơ bản.
 
-Không có Application Load Balancer, CloudFront, Multi-AZ RDS hoặc Elastic IP trong phạm vi demo hiện tại. Không khẳng định CloudWatch dashboard/alarm, load testing hoặc cost forecast nếu chưa có evidence tương ứng.
+Trong phạm vi bài demo chưa triển khai Application Load Balancer, CloudFront, Multi-AZ RDS, Auto Scaling hoặc CI/CD pipeline.
 
-## Security principles
+## 11. Giới hạn phạm vi
 
-- Không hard-code AWS keys, password, token hoặc private key.
-- RDS không public; chỉ cho phép database access từ phạm vi đã kiểm soát.
-- S3 giữ Block Public Access và encryption mặc định.
-- Dùng IAM Role trên EC2 thay vì long-lived access key.
-- Phân quyền Admin bằng middleware và permission; session/API authentication dùng Sanctum.
-- Không đưa Account ID, endpoint RDS, public IP, customer data hoặc log nhạy cảm vào tài liệu public.
+- VietQR là luồng chuyển khoản demo, không tự động đối soát giao dịch ngân hàng.
+- Chưa thực hiện load/performance test hoặc disaster-recovery restore drill.
+- S3 Versioning và Lifecycle chưa bật trong phạm vi demo.
+- PHPUnit cần database test cô lập để chạy đầy đủ.
+- Các tính năng CloudFront, ALB, Auto Scaling, Multi-AZ và CI/CD nằm ngoài phạm vi release hiện tại.
 
-## Known limitations
+## 12. Release và repository workflow
 
-- Customer Account hiện có lỗi UI: trạng thái một số đơn hàng hiển thị `undefined`; không xem đây là chức năng đã PASS.
-- Chưa chạy PHPUnit trên database test cô lập được xác minh trong release hiện tại.
-- Chưa kiểm thử end-to-end S3 upload/delete trên AWS, load/performance test hoặc disaster-recovery restore.
-- S3 Versioning và Lifecycle chưa bật để tránh phát sinh chi phí ngoài phạm vi demo.
-- VietQR là luồng chuyển khoản demo; không phải payment gateway tự động xác thực giao dịch ngân hàng.
+- Nhánh chính thức: `main`.
+- Release source gần nhất: `564c4d9` — sửa hiển thị trạng thái đơn hàng Customer.
+- Commit trước đó: `f7e430b` — gỡ credentials demo khỏi frontend.
+- Không commit `.env`, vendor, log, cache, dữ liệu runtime hoặc credentials.
+- Mọi thay đổi database/AWS cần review, backup, validation và phương án rollback.
 
-## Repository workflow
-
-- `main` là nhánh chính thức duy nhất.
-- Mọi thay đổi source, database, AWS hoặc security phải tuân thủ [working_rule.md](working_rule.md) và [PROJECT_RULES.md](docs/project/PROJECT_RULES.md).
-- Trước release/deploy: review diff, kiểm tra secrets, chạy validation phù hợp và xác nhận rollback.
-- Evidence AWS và báo cáo học phần được quản lý ngoài Git source để tránh làm repository nặng hoặc chứa thông tin nhạy cảm.
-
-## Project scope
-
-Project ưu tiên demonstrable cloud architecture và các luồng e-commerce cốt lõi. Các hướng phát triển như CI/CD, CloudFront, ALB, Auto Scaling, dashboard/alarm hoàn chỉnh, Multi-AZ và backup/restore drills chỉ được thực hiện khi có yêu cầu, ngân sách và kế hoạch được duyệt.
+Tài liệu kiến trúc và quy tắc dự án nằm trong `docs/` và [working_rule.md](working_rule.md). Các tài liệu nộp bài/evidence có thể quản lý riêng ngoài source code để repository gọn và tránh chứa thông tin nhạy cảm.
