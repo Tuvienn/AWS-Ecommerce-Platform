@@ -1,4 +1,27 @@
-# TechShop AWS E-commerce Platform
+<div align="center">
+
+# 🛒 TechShop AWS E-commerce Platform
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=24&duration=2800&pause=900&color=2563EB&center=true&vCenter=true&width=900&lines=Laravel+E-commerce+Platform;AWS+Cloud+Deployment;Customer+%E2%86%92+Cart+%E2%86%92+Checkout+%E2%86%92+Order" alt="Typing SVG" />
+
+<br/>
+
+<img src="https://media.giphy.com/media/qgQUggAC3Pfv687qPC/giphy.gif" width="420" alt="Animated coding banner" />
+
+<br/>
+
+<img src="https://skillicons.dev/icons?i=php,laravel,mysql,aws,docker,git" alt="Technology Icons" />
+
+<br/>
+
+![Laravel](https://img.shields.io/badge/Laravel-13-FF2D20?style=flat-square&logo=laravel&logoColor=white)
+![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20RDS%20%7C%20S3-232F3E?style=flat-square&logo=amazonaws&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Demo%20Ready-22C55E?style=flat-square)
+![HTTPS](https://img.shields.io/badge/HTTPS-Let's%20Encrypt-16A34A?style=flat-square)
+
+</div>
+
+---
 
 TechShop là hệ thống thương mại điện tử thiết bị công nghệ được xây dựng cho môn Cloud Computing. Dự án sử dụng Laravel theo mô hình Modular Monolith và được triển khai trên AWS để minh họa một hệ thống web có database quan hệ, object storage, phân quyền, network security và monitoring.
 
